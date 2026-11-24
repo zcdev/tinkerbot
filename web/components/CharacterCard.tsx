@@ -1,4 +1,4 @@
-import PortableTextBlock from "./PortableTextBlock";
+import PortableTextDisplay from "./PortableTextDisplay";
 import Image from "next/image";
 import { urlFor } from "@/sanity/image";
 
@@ -18,7 +18,7 @@ export default function characterCard({ characters }: any) {
                         />
                     </div>
                     <h3 className="text-2xl mt-2">{character.name}</h3>
-                    <PortableTextBlock value={character.description} />
+                    <PortableTextDisplay value={character.description} />
                 </div>
             ))}
         </div>

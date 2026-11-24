@@ -1,4 +1,4 @@
-import PortableTextBlock from "./PortableTextBlock";
+import PortableTextDisplay from "./PortableTextDisplay";
 import Image from "next/image";
 import { urlFor } from "@/sanity/image";
 export default function GameplayHighlight({ highlights }: any) {
@@ -18,7 +18,7 @@ export default function GameplayHighlight({ highlights }: any) {
                     </div>
                     <div className="text-black">
                         <h6 className="text-2xl mt-2">{highlight.title}</h6>
-                        <PortableTextBlock value={highlight.description} />
+                        <PortableTextDisplay value={highlight.description} />
                     </div>
                 </div>
             ))}
