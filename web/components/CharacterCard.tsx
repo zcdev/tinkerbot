@@ -4,7 +4,7 @@ import { urlFor } from "@/sanity/image";
 
 export default function characterCard({ characters }: any) {
     return (
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,288px))] gap-12">
+        <div className="grid grid-cols-[repeat(3,minmax(220px,350px))] gap-12">
             {characters.map((character: any) => (
                 <div key={character.name} className="text-black">
                     <div className="w-full aspect-square overflow-hidden rounded-xl">

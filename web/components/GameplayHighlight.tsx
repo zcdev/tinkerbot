@@ -5,8 +5,8 @@ export default function GameplayHighlight({ highlights }: any) {
     return (
         <div>
             {highlights.map((highlight: any) => (
-                <div key={highlight.title} className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-12">
-                    <div className="w-full aspect-6/2 overflow-hidden rounded-xl mb-12">
+                <div key={highlight.title} className="grid grid-cols-[4fr_6fr_2fr] gap-12">
+                    <div className="w-full aspect-4/3 overflow-hidden rounded-xl mb-12">
                         <Image
                             src={urlFor(highlight.image).auto("format").url()}
                             alt={highlight.title}
