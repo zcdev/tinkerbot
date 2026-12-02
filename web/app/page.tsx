@@ -16,7 +16,7 @@ export default async function Home() {
       <div className="w-full lg:w-[1150px] bg-black p-6 rounded-xl h-auto lg:h-[1189px] mb-6 lg:mb-0 lg:mr-12">
         <Header />
         <section>
-          <Hero mobileImage={home.thumbnail} desktopImage={home.hero} location="home" />
+          <Hero mobileImage={home.thumbnail} desktopImage={home.hero} alt="TinkerBot Homepage Hero" location="home" />
           <h2 className="text-sky-400 text-3xl mt-8">Where Little Minds Make Big Discoveries!</h2>
           <p className="text-xl mt-4">
             At TinkerBot, we believe curiosity is the beginning of every great adventure.

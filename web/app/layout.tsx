@@ -5,6 +5,7 @@ import { gameQuery } from '@/sanity/queries';
 import { cachedFetch, sortGames } from '@/sanity/util';
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import type { Game } from "@/app/types";
 
 const orbitron = Orbitron({
   variable: "--font-orbitron",
@@ -25,7 +26,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const games = await cachedFetch(gameQuery, {
     slug: null,
   });
-  const sortedGames = sortGames(games);
+  const sortedGames: Game[] = sortGames(games);
 
   return (
     <html

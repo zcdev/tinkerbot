@@ -22,7 +22,8 @@ export default async function Game({ params }: { params: Promise<{ slug: string;
                         <section>
                             <aside className="flex">
                                 <div className="w-full w-[1150px]">
-                                    <Hero mobileImage={game.thumbnail} desktopImage={game.hero} location="home" />
+                                    <Hero mobileImage={game.thumbnail} desktopImage={game.hero}
+                                        alt={game.title} location="home" />
                                 </div>
                                 <div className="w-full max-w-[440px] ml-6">
                                     <h2 className="text-2xl text-sky-400">Learning Through Play:</h2>

@@ -1,8 +1,4 @@
-type Props = {
-    skills: string[] | undefined;
-};
-
-export default function PillList({ skills }: Props) {
+export default function PillList({ skills }: { skills: string[] | undefined; }) {
     return (
         <ul className="py-4">
             {skills && skills.map(skill =>

@@ -1,8 +1,15 @@
 import Image from "next/image";
 import { urlFor } from "@/sanity/image";
-import { getImageDimensions } from '@sanity/asset-utils';
+import { getImageDimensions, type SanityImageSource } from "@sanity/asset-utils";
 
-export default function Hero({ mobileImage, desktopImage, alt, location }: any) {
+type HeroProps = {
+    mobileImage: SanityImageSource;
+    desktopImage: SanityImageSource;
+    alt: string;
+    location: string;
+};
+
+export default function Hero({ mobileImage, desktopImage, alt, location }: HeroProps) {
 
     const { width: mobileWidth, height: mobileHeight } = getImageDimensions(mobileImage);
 
@@ -15,7 +22,7 @@ export default function Hero({ mobileImage, desktopImage, alt, location }: any) 
                     src={urlFor(desktopImage).auto("format").url()}
                     width={desktopWidth}
                     height={desktopHeight}
-                    alt="TinkerBot Homepage Hero"
+                    alt={alt}
                     className="hero rounded-xl"
                     loading="eager"
                 />
