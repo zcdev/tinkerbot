@@ -36,8 +36,33 @@ h1, h2, h3, h4, h5, h6, nav .link {
   font-style: normal;
 }
 
-p, a {
+p, a, .download {
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.download-icon {
+  opacity: 0;
+  top: -18px;
+  position: relative;
+  animation: download 3s linear running infinite;
+}
+
+@keyframes download {
+  0% {
+    opacity: 0;
+    top: -18px;
+  }
+  40% {
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+    top: 0px;
+  }
+  100% {
+    opacity: 1;
+    top: 0px;
+  }
 }
 
 .sky-background {
@@ -58,7 +83,7 @@ p, a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sky-background {
+  .sky-background, .download-icon {
     animation: none; 
   }
 }
