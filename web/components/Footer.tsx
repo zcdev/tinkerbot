@@ -1,4 +1,18 @@
+"use client";
+import { useState, useEffect } from "react";
+
 export default function Footer() {
+
+    const [currentYear, setCurrentYear] = useState<number>(2026);
+
+    useEffect(() => {
+        setCurrentYear(new Date().getFullYear());
+    }, []);
+
+    const copyrightYear = currentYear > 2026
+        ? `2026-${currentYear}`
+        : "2026";
+
     return (
         <footer className="mt-12 border-t-1 border-black">
             <p className="text-sm text-black mt-6">
@@ -14,7 +28,7 @@ export default function Footer() {
                 Built with Next.js · TypeScript · Sanity CMS · Tailwind CSS · ChatGPT Images
             </p>
             <p className="text-sm text-black mt-2">
-                © 2026 TinkerBot · Imaginary Games. Original Ideas.
+                ©{copyrightYear} TinkerBot · Imaginary Games. Original Ideas.
             </p>
         </footer>
     );
