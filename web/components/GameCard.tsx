@@ -1,6 +1,6 @@
-import Link from "next/link";
-import Hero from "./Hero";
-import type { Game } from "@/app/types";
+import Link from 'next/link';
+import Hero from './Hero';
+import type { Game } from '@/app/types';
 
 export default function GameCard({ game, location }: { game: Game; location: string; }) {
     return (

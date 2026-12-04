@@ -1,6 +1,6 @@
-import Image from "next/image";
-import { urlFor } from "@/sanity/image";
-import { getImageDimensions, type SanityImageSource } from "@sanity/asset-utils";
+import Image from 'next/image';
+import { urlFor } from '@/sanity/image';
+import { getImageDimensions, type SanityImageSource } from '@sanity/asset-utils';
 
 type HeroProps = {
     mobileImage: SanityImageSource;
@@ -17,9 +17,9 @@ export default function Hero({ mobileImage, desktopImage, alt, location }: HeroP
 
     return (
         <>
-            {location === "home" ? (
+            {location === 'home' ? (
                 <Image
-                    src={urlFor(desktopImage).auto("format").url()}
+                    src={urlFor(desktopImage).auto('format').url()}
                     width={desktopWidth}
                     height={desktopHeight}
                     alt={alt}
@@ -29,7 +29,7 @@ export default function Hero({ mobileImage, desktopImage, alt, location }: HeroP
             ) : (
                 <>
                     <Image
-                        src={urlFor(mobileImage).auto("format").url()}
+                        src={urlFor(mobileImage).auto('format').url()}
                         width={mobileWidth}
                         height={mobileHeight}
                         alt={alt}
@@ -37,7 +37,7 @@ export default function Hero({ mobileImage, desktopImage, alt, location }: HeroP
                     />
 
                     <Image
-                        src={urlFor(desktopImage).auto("format").url()}
+                        src={urlFor(desktopImage).auto('format').url()}
                         width={desktopWidth}
                         height={desktopHeight}
                         alt={alt}

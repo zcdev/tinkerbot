@@ -1,6 +1,6 @@
-import { ImHome3 } from "react-icons/im";
-import Link from "next/link";
-import type { Game } from "@/app/types";
+import { ImHome3 } from 'react-icons/im';
+import Link from 'next/link';
+import type { Game } from '@/app/types';
 
 export default function Nav({ games }: { games: Game[]; }) {
     return (

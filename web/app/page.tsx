@@ -3,13 +3,14 @@ import { cachedFetch, sortGames } from '@/sanity/util';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import GameCard from '@/components/GameCard';
+import type { Game } from '@/app/types';
 
 export default async function Home() {
   const home = await cachedFetch(homeQuery);
   const games = await cachedFetch(gameQuery, {
     slug: null,
   });
-  const sortedGames = sortGames(games);
+  const sortedGames: Game[] = sortGames(games);
 
   return (
     <main className="flex flex-col lg:flex-row pt-6">
@@ -25,12 +26,12 @@ export default async function Home() {
             We create imaginative educational games that turn everyday learning into playful discoveries. From solving curious puzzles and exploring distant planets to running a bustling bakery, every adventure invites young minds to think creatively, solve problems, and discover something new.
           </p>
           <p className="text-xl mt-4">
-            Because learning is more fun when you're playing!
+            Because learning is more fun when you’re playing!
           </p>
         </section>
       </div>
       <aside className="w-full lg:max-w-[440px] h-auto lg:h-[1189px] overflow-none lg:overflow-y-auto lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden">
-        {sortedGames.map((game: any) => (
+        {sortedGames.map((game) => (
           <GameCard key={game._id} game={game} location="home" />
         ))}
       </aside>

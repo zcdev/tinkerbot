@@ -1,4 +1,4 @@
-import type { SanityImageSource } from "@sanity/asset-utils";
+import type { SanityImageSource } from '@sanity/asset-utils';
 import type { PortableTextBlock } from '@portabletext/types';
 
 type Character = {

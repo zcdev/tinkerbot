@@ -1,17 +1,18 @@
-"use client";
-import { useState, useEffect } from "react";
+'use client';
+import { useState, useEffect } from 'react';
 
 export default function Footer() {
 
     const [currentYear, setCurrentYear] = useState<number>(2026);
 
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setCurrentYear(new Date().getFullYear());
     }, []);
 
     const copyrightYear = currentYear > 2026
         ? `2026-${currentYear}`
-        : "2026";
+        : '2026';
 
     return (
         <footer className="mt-12 border-t-1 border-black">

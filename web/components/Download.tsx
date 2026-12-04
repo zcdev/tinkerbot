@@ -1,4 +1,4 @@
-import { GiPlainArrow } from "react-icons/gi";
+import { GiPlainArrow } from 'react-icons/gi';
 
 export default function Download() {
     return (

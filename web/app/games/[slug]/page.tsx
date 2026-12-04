@@ -7,12 +7,13 @@ import PortableTextDisplay from '@/components/PortableTextDisplay';
 import CharacterCard from '@/components/CharacterCard';
 import GameplayHighlight from '@/components/GameplayHighlight';
 import Download from '@/components/Download';
+import type { Game } from '@/app/types';
 export const instant = false;
 
 export default async function Game({ params }: { params: Promise<{ slug: string; }>; }) {
     const { slug } = await params;
     const games = await cachedFetch(gameQuery, { slug });
-    const game = games.find((game: any) => game.slug === slug);
+    const game = games.find((game: Game) => game.slug === slug);
 
     return (
         <main>

@@ -1,7 +1,7 @@
 // Generate Sanity image URLs
 
-import { createImageUrlBuilder, SanityImageSource } from "@sanity/image-url";
-import { client } from "./client";
+import { createImageUrlBuilder, SanityImageSource } from '@sanity/image-url';
+import { client } from './client';
 
 const builder = createImageUrlBuilder(client);
 
