@@ -6,7 +6,7 @@ import PillList from '@/components/PillList';
 import PortableTextDisplay from '@/components/PortableTextDisplay';
 import CharacterCard from '@/components/CharacterCard';
 import GameplayHighlight from '@/components/GameplayHighlight';
-import GameControll from '@/components/GameControll';
+import GameControl from '@/components/GameControl';
 import type { Game } from '@/app/types';
 export const instant = false;
 
@@ -47,7 +47,7 @@ export default async function Game({ params }: { params: Promise<{ slug: string;
                         <h5 className='text-3xl text-black mb-6'>Gameplay Highlights</h5>
                         <GameplayHighlight highlights={game.gameplayHighlights} />
                     </section>
-                    <GameControll game={game._id} />
+                    <GameControl game={game._id} />
                 </section>
             </section>
         </main>
