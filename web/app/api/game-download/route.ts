@@ -1,9 +1,18 @@
-import { NextResponse } from "next/server";
+import { NextResponse, NextRequest } from "next/server";
 import { client } from '../../../sanity/client';
+import { Ratelimit } from "@upstash/ratelimit";
+import { Redis } from "@upstash/redis";
 
-export async function POST(request: Request) {
+const redis = Redis.fromEnv();
+
+const ratelimit = new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(5, "1 m"),
+});
+
+export async function POST(request: NextRequest) {
     try {
-        // Get GameId
+        // Get and validate GameId
         const { gameId } = await request.json();
         if (!gameId || typeof gameId !== "string") {
             return NextResponse.json(
@@ -11,8 +20,30 @@ export async function POST(request: Request) {
                 { status: 400 }
             );
         }
+        // Identify visitor IP
+        const forwardedFor = request.headers.get("x-forwarded-for");
 
-        // Verify that the document exists and is a game
+        const ip = forwardedFor?.split(",")[0].trim();
+
+        if (!ip) {
+            return NextResponse.json(
+                { error: "Unable to identify visitor" },
+                { status: 400 }
+            );
+        }
+        // Apply rate limiting
+        const key = `tinkerbot:download:${ip}`;
+
+        const { success } =
+            await ratelimit.limit(key);
+
+        if (!success) {
+            return NextResponse.json(
+                { error: 'Too many requests.' },
+                { status: 429 }
+            );
+        }
+        // Verify game document
         const game = await client.getDocument(gameId);
 
         if (!game || game._type !== 'game') {
@@ -21,8 +52,7 @@ export async function POST(request: Request) {
                 { status: 404 }
             );
         }
-
-        // Increment the download counter
+        // Increment download counter
         await client
             .patch(gameId)
             .inc({ downloadClicks: 1 })
@@ -33,7 +63,6 @@ export async function POST(request: Request) {
         });
 
     } catch (error) {
-
         console.error("Download tracking error:", error);
 
         return NextResponse.json(
