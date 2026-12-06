@@ -47,6 +47,15 @@ p, a, .download {
   animation: download 3s linear running infinite;
 }
 
+.download-icon:focus {
+  outline: none;
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid orange;
+  outline-offset: 6px;
+}
+
 @keyframes download {
   0% {
     opacity: 0;
