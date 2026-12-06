@@ -84,6 +84,14 @@ export const game = defineType({
             type: 'array',
             of: [{ type: 'gameplayHighlight' }],
             description: 'Showcase interesting gameplay mechanics and features.',
+        }),
+
+        defineField({
+            name: 'downloadClicks',
+            title: 'Download Clicks',
+            type: 'number',
+            initialValue: 0,
+            readOnly: false,
         })
     ],
 });

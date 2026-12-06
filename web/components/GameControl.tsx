@@ -4,17 +4,35 @@ import Modal from '@/components/Modal';
 import { useState } from 'react';
 import type { Game } from '@/app/types';
 
-export default function GameControll({ game }: { game: Game; }) {
+export default function GameControll({ gameId }: { gameId: Game; }) {
 
     const [isOpen, setIsOpen] = useState<Boolean>(false);
 
-    const handleClick = (game: Game) => {
+    const handleClick = async (gameId: Game) => {
         setIsOpen(true);
+
+        try {
+            
+            const response = await fetch("/api/game-download", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ gameId })
+            })
+
+            if (!response.ok) {
+                throw new Error("Download tracking failed.");
+            }
+
+        } catch (error) {
+            console.error(error);
+        }
     };
 
     return (
         <>
-            <Download onClick={() => handleClick(game)} />
+            <Download onClick={() => handleClick(gameId)} />
             <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} />
         </>
     );

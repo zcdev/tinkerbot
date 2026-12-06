@@ -47,7 +47,7 @@ export default async function Game({ params }: { params: Promise<{ slug: string;
                         <h5 className='text-3xl text-black mb-6'>Gameplay Highlights</h5>
                         <GameplayHighlight highlights={game.gameplayHighlights} />
                     </section>
-                    <GameControl game={game._id} />
+                    <GameControl gameId={game._id} />
                 </section>
             </section>
         </main>
