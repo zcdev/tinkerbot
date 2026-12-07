@@ -25,11 +25,11 @@ export default async function Game({ params }: { params: Promise<{ slug: string;
                             alt={game.title} />
                     </div>
                     <div className="w-full lg:w-[25%] float-right order-last lg:pl-6">
-                        <h2 className="text-2xl text-sky-400">Learning Through Play:</h2>
+                        <h2 className="text-xl md:text-2xl text-sky-400">Learning Through Play:</h2>
                         <PillList skills={game.skills} />
                     </div>
                     <div className="w-full clear-both">
-                        <h3 className="text-sky-400 text-3xl pt-8 lg:mt-8 mb-6">{game.title}</h3>
+                        <h3 className="text-sky-400 text-2xl md:text-3xl pt-8 lg:mt-8 mb-6">{game.title}</h3>
                         <p className="text-xl mt-4 mb-6">
                             {game.tagline}
                         </p>
@@ -38,9 +38,9 @@ export default async function Game({ params }: { params: Promise<{ slug: string;
                 </section>
             </section>
             <section className="flex flex-col w-full w-full lg:max-w-[1632px] mt-12">
-                <h4 className='text-3xl text-black mb-6'>Meet the Characters</h4>
+                <h4 className='text-2xl md:text-3xl text-black mb-6'>Meet the Characters</h4>
                 <CharacterCard characters={game.gameCharacters} />
-                <h5 className='text-3xl text-black mb-6 mt-4'>Gameplay Highlights</h5>
+                <h5 className='text-2xl text-3xl text-black mb-6 mt-4'>Gameplay Highlights</h5>
                 <GameplayHighlight highlights={game.gameplayHighlights} />
             </section>
             <GameControl gameId={game._id} />
