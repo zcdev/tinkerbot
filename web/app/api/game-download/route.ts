@@ -1,33 +1,33 @@
-import { NextResponse, NextRequest } from "next/server";
+import { NextResponse, NextRequest } from 'next/server';
 import { client } from '../../../sanity/client';
-import { Ratelimit } from "@upstash/ratelimit";
-import { Redis } from "@upstash/redis";
+import { Ratelimit } from '@upstash/ratelimit';
+import { Redis } from '@upstash/redis';
 
 const redis = Redis.fromEnv();
 
 const ratelimit = new Ratelimit({
     redis,
-    limiter: Ratelimit.slidingWindow(5, "1 m"),
+    limiter: Ratelimit.slidingWindow(5, '1 m'),
 });
 
 export async function POST(request: NextRequest) {
     try {
         // Get and validate GameId
         const { gameId } = await request.json();
-        if (!gameId || typeof gameId !== "string") {
+        if (!gameId || typeof gameId !== 'string') {
             return NextResponse.json(
-                { error: "Invalid game ID" },
+                { error: 'Invalid game ID' },
                 { status: 400 }
             );
         }
         // Identify visitor IP
-        const forwardedFor = request.headers.get("x-forwarded-for");
+        const forwardedFor = request.headers.get('x-forwarded-for');
 
-        const ip = forwardedFor?.split(",")[0].trim();
+        const ip = forwardedFor?.split(',')[0].trim();
 
         if (!ip) {
             return NextResponse.json(
-                { error: "Unable to identify visitor" },
+                { error: 'Unable to identify visitor' },
                 { status: 400 }
             );
         }
@@ -63,10 +63,10 @@ export async function POST(request: NextRequest) {
         });
 
     } catch (error) {
-        console.error("Download tracking error:", error);
+        console.error('Download tracking error:', error);
 
         return NextResponse.json(
-            { error: "Failed to track download." },
+            { error: 'Failed to track download.' },
             { status: 500 }
         );
     }
