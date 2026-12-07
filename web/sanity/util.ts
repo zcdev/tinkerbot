@@ -18,3 +18,7 @@ export async function cachedFetch(
 export function sortGames<T extends { title: string; }>(games: T[]): T[] {
     return [...games].sort((a, b) => a.title.localeCompare(b.title));
 }
+
+export function rankGames<T extends { downloadClicks: number; }>(games: T[]): T[] {
+    return [...games].sort((a, b) => b.downloadClicks - a.downloadClicks).slice(0, 3);
+}

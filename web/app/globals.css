@@ -56,6 +56,10 @@ a:focus-visible, button:focus-visible {
   outline-offset: 6px;
 }
 
+.game-rank li:first-child::after {
+  content: '🌟';
+}
+
 @keyframes download {
   0% {
     opacity: 0;
