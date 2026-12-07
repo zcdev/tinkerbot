@@ -11,6 +11,7 @@ export const gameQuery = `
     skills,
     tagline,
     story,
+    downloadClicks,
     gameCharacters[] {
       name,
       description,

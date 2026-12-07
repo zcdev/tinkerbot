@@ -25,4 +25,5 @@ export type Game = {
     skills: string[];
     gameCharacters: Character[];
     gameplayHighlights: Highlight[];
+    downloadClicks: number;
 };
