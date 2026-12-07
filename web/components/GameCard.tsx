@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Hero from './Hero';
 import type { Game } from '@/app/types';
 
-export default function GameCard({ game, location }: { game: Game; location: string; }) {
+export default function GameCard({ game }: { game: Game; }) {
     return (
         <div className="w-full mb-5 flex flex-col">
             <Link href={`/games/${game.slug}`}>

@@ -45,7 +45,7 @@ export default async function Home() {
       </section>
       <aside className="w-full lg:max-w-[440px] h-auto lg:h-[1189px] overflow-none lg:overflow-y-auto lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden">
         {sortedGames.map(game => (
-          <GameCard key={game._id} game={game} location="home" />
+          <GameCard key={game._id} game={game} />
         ))}
       </aside>
     </main>
