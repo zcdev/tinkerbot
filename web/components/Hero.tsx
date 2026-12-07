@@ -6,10 +6,9 @@ type HeroProps = {
     mobileImage: SanityImageSource;
     desktopImage: SanityImageSource;
     alt: string;
-    location: string;
 };
 
-export default function Hero({ mobileImage, desktopImage, alt, location }: HeroProps) {
+export default function Hero({ mobileImage, desktopImage, alt }: HeroProps) {
 
     const { width: mobileWidth, height: mobileHeight } = getImageDimensions(mobileImage);
 
@@ -17,34 +16,23 @@ export default function Hero({ mobileImage, desktopImage, alt, location }: HeroP
 
     return (
         <>
-            {location === 'home' ? (
-                <Image
-                    src={urlFor(desktopImage).auto('format').url()}
-                    width={desktopWidth}
-                    height={desktopHeight}
-                    alt={alt}
-                    className="hero rounded-xl"
-                    loading="eager"
-                />
-            ) : (
-                <>
-                    <Image
-                        src={urlFor(mobileImage).auto('format').url()}
-                        width={mobileWidth}
-                        height={mobileHeight}
-                        alt={alt}
-                        className="hero md:hidden rounded-xl"
-                    />
 
-                    <Image
-                        src={urlFor(desktopImage).auto('format').url()}
-                        width={desktopWidth}
-                        height={desktopHeight}
-                        alt={alt}
-                        className="hero hidden md:block rounded-xl"
-                    />
-                </>
-            )}
+            <Image
+                src={urlFor(mobileImage).auto('format').url()}
+                width={mobileWidth}
+                height={mobileHeight}
+                alt={alt}
+                className="hero md:hidden rounded-xl"
+            />
+
+            <Image
+                src={urlFor(desktopImage).auto('format').url()}
+                width={desktopWidth}
+                height={desktopHeight}
+                alt={alt}
+                className="hero hidden md:block rounded-xl"
+            />
         </>
+
     );
 }

@@ -5,10 +5,10 @@ import type { Game } from '@/app/types';
 
 export default function characterCard({ characters }: { characters: Game['gameCharacters']; }) {
     return (
-        <div className="grid grid-cols-[repeat(3,minmax(220px,350px))] gap-12">
+        <div className="grid grid-cols-[repeat(1,minmax(220px, 1fr))] sm:grid-cols-[repeat(2,minmax(220px,350px))] lg:grid-cols-[repeat(3,minmax(220px,350px))] gap-4 lg:gap-12">
             {characters.map(character => (
                 <div key={character.name} className="text-black">
-                    <div className="w-full aspect-square overflow-hidden rounded-xl">
+                    <div className="aspect-square overflow-hidden rounded-xl">
                         <Image
                             src={urlFor(character.image).auto('format').url()}
                             alt={character.name}

@@ -16,40 +16,34 @@ export default async function Game({ params }: { params: Promise<{ slug: string;
     const game = games.find((game: Game) => game.slug === slug);
 
     return (
-        <main>
-            <section className="flex flex-col lg:flex-row pt-6">
-                <section>
-                    <section className="w-full w-[1632px] bg-black p-6 rounded-xl h-auto mb-6 lg:mb-0">
-                        <Header />
-                        <section>
-                            <aside className="flex">
-                                <div className="w-full w-[1150px]">
-                                    <Hero mobileImage={game.thumbnail} desktopImage={game.hero}
-                                        alt={game.title} location="home" />
-                                </div>
-                                <div className="w-full max-w-[440px] ml-6">
-                                    <h2 className="text-2xl text-sky-400">Learning Through Play:</h2>
-                                    <PillList skills={game.skills} />
-                                </div>
-                            </aside>
-                            <section>
-                                <h3 className="text-sky-400 text-3xl mt-8 mb-6">{game.title}</h3>
-                                <p className="text-xl mt-4 mb-6">
-                                    {game.tagline}
-                                </p>
-                                <PortableTextDisplay value={game.story} />
-                            </section>
-                        </section>
-                    </section>
-                    <section className="flex flex-col w-full w-[1632px] mt-12">
-                        <h4 className='text-3xl text-black mb-6'>Meet the Characters</h4>
-                        <CharacterCard characters={game.gameCharacters} />
-                        <h5 className='text-3xl text-black mb-6'>Gameplay Highlights</h5>
-                        <GameplayHighlight highlights={game.gameplayHighlights} />
-                    </section>
-                    <GameControl gameId={game._id} />
+        <main className="flex-col lg:flex-row pt-6">
+            <section className="w-full lg:max-w-[1632px] bg-black p-6 rounded-xl h-auto mb-6 lg:mb-0">
+                <Header />
+                <section className="w-full flex flex-col lg:block">
+                    <div className="w-full lg:w-[75%] float-left">
+                        <Hero mobileImage={game.thumbnail} desktopImage={game.hero}
+                            alt={game.title} />
+                    </div>
+                    <div className="w-full lg:w-[25%] float-right order-last lg:pl-6">
+                        <h2 className="text-2xl text-sky-400">Learning Through Play:</h2>
+                        <PillList skills={game.skills} />
+                    </div>
+                    <div className="w-full clear-both">
+                        <h3 className="text-sky-400 text-3xl pt-8 lg:mt-8 mb-6">{game.title}</h3>
+                        <p className="text-xl mt-4 mb-6">
+                            {game.tagline}
+                        </p>
+                        <PortableTextDisplay value={game.story} />
+                    </div>
                 </section>
             </section>
+            <section className="flex flex-col w-full w-full lg:max-w-[1632px] mt-12">
+                <h4 className='text-3xl text-black mb-6'>Meet the Characters</h4>
+                <CharacterCard characters={game.gameCharacters} />
+                <h5 className='text-3xl text-black mb-6 mt-4'>Gameplay Highlights</h5>
+                <GameplayHighlight highlights={game.gameplayHighlights} />
+            </section>
+            <GameControl gameId={game._id} />
         </main>
     );
 }

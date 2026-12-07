@@ -6,7 +6,7 @@ export default function GameCard({ game, location }: { game: Game; location: str
     return (
         <div className="w-full mb-5 flex flex-col">
             <Link href={`/games/${game.slug}`}>
-                <Hero mobileImage={game.thumbnail} desktopImage={game.hero} alt={game.title} location={location} />
+                <Hero mobileImage={game.thumbnail} desktopImage={game.hero} alt={game.title} />
             </Link>
             <div className="flex justify-between pt-2">
                 <h4 className="text-black text-xl inline">{game.title}</h4>
