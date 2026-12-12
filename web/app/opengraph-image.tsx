@@ -34,7 +34,7 @@ export default async function Image() {
                     fontFamily: "Orbitron"
                 }}
             >
-                <img src={`data:image/png;base64,${logo.toString("base64")}`} style={{ width: '400px' }} />
+                <img src={`data:image/png;base64,${logo.toString("base64")}`} style={{ width: '400px' }} loading="eager" />
                 Welcome to TinkerBot!
             </div>
         ),

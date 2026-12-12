@@ -23,6 +23,7 @@ export default function Hero({ mobileImage, desktopImage, alt }: HeroProps) {
                 height={mobileHeight}
                 alt={alt}
                 className="hero md:hidden rounded-xl"
+                loading="eager"
             />
 
             <Image
@@ -31,6 +32,7 @@ export default function Hero({ mobileImage, desktopImage, alt }: HeroProps) {
                 height={desktopHeight}
                 alt={alt}
                 className="hero hidden md:block rounded-xl"
+                loading="eager"
             />
         </>
 

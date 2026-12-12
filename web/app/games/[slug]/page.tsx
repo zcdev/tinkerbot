@@ -1,5 +1,4 @@
-import { gameQuery } from '@/sanity/queries';
-import { cachedFetch } from '@/sanity/util';
+import { notFound } from 'next/navigation';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import PillList from '@/components/PillList';
@@ -7,13 +6,30 @@ import PortableTextDisplay from '@/components/PortableTextDisplay';
 import CharacterCard from '@/components/CharacterCard';
 import GameplayHighlight from '@/components/GameplayHighlight';
 import GameControl from '@/components/GameControl';
-import type { Game } from '@/app/types';
+import { getGame } from '@/sanity/util';
 export const instant = false;
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string; }>; }) {
+    const { slug } = await params;
+    const game = await getGame(slug);
+
+    if (!game) {
+        notFound();
+    }
+
+    return {
+        title: game.title,
+        description: game.description,
+    };
+}
 
 export default async function Game({ params }: { params: Promise<{ slug: string; }>; }) {
     const { slug } = await params;
-    const games = await cachedFetch(gameQuery, { slug });
-    const game = games.find((game: Game) => game.slug === slug);
+    const game = await getGame(slug);
+
+    if (!game) {
+        notFound();
+    }
 
     return (
         <main className="flex-col lg:flex-row pt-6">
