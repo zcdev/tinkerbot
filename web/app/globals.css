@@ -60,6 +60,10 @@ a:focus-visible, button:focus-visible {
   content: '🌟';
 }
 
+img.hero {
+  width: 100%;
+}
+
 @keyframes download {
   0% {
     opacity: 0;
@@ -80,7 +84,7 @@ a:focus-visible, button:focus-visible {
 
 .sky-background {
   background-color: #74d4ff;
-  background-image: url('/cloud.png');
+  background-image: url('/cloud.webp');
   background-size: contain;
   animation: move-clouds 20s linear running infinite;
 }
