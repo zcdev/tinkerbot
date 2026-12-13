@@ -1,8 +1,8 @@
-import { ImageResponse } from "next/og";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
+import { ImageResponse } from 'next/og';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 
-export const contentType = "image/png";
+export const contentType = 'image/png';
 
 export const size = {
     width: 1200,
@@ -11,30 +11,32 @@ export const size = {
 
 export default async function Image() {
     const logo = await readFile(
-        path.join(process.cwd(), "public/tinkerbot-logo.png")
+        path.join(process.cwd(), 'public/tinkerbot-logo.png')
     );
 
     const font = await readFile(
-        path.join(process.cwd(), "public/Orbitron-Bold.ttf")
+        path.join(process.cwd(), 'public/Orbitron-Bold.ttf')
     );
 
     return new ImageResponse(
         (
             <div
                 style={{
-                    width: "100%",
-                    height: "100%",
-                    display: "flex",
+                    width: '100%',
+                    height: '100%',
+                    display: 'flex',
                     flexDirection: 'column',
-                    background: "black",
-                    color: "white",
-                    alignItems: "center",
-                    justifyContent: "center",
+                    background: 'black',
+                    color: 'white',
+                    alignItems: 'center',
+                    justifyContent: 'center',
                     fontSize: 64,
-                    fontFamily: "Orbitron"
+                    fontFamily: 'Orbitron'
                 }}
             >
-                <img src={`data:image/png;base64,${logo.toString("base64")}`} style={{ width: '400px' }} loading="eager" />
+                <img src={`data:image/png;base64,${logo.toString('base64')}`}
+                    alt='TinkerBot'
+                    style={{ width: '400px' }} loading="eager" />
                 Welcome to TinkerBot!
             </div>
         ),
@@ -42,9 +44,9 @@ export default async function Image() {
             ...size,
             fonts: [
                 {
-                    name: "Orbitron",
+                    name: 'Orbitron',
                     data: font,
-                    style: "normal",
+                    style: 'normal',
                     weight: 700,
                 },
             ],

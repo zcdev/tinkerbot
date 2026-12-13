@@ -1,11 +1,11 @@
-import { ImageResponse } from "next/og";
+import { ImageResponse } from 'next/og';
 import { notFound } from 'next/navigation';
-import { getGame } from "@/sanity/util";
+import { getGame } from '@/sanity/util';
 import { urlFor } from '@/sanity/image';
-import { readFile } from "node:fs/promises";
-import path from "node:path";
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 
-export const contentType = "image/png";
+export const contentType = 'image/png';
 
 export const size = {
     width: 1200,
@@ -17,7 +17,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     const game = await getGame(slug);
     const graphic = urlFor(game.thumbnail).auto('format').url();
     const font = await readFile(
-        path.join(process.cwd(), "public/Orbitron-Bold.ttf")
+        path.join(process.cwd(), 'public/Orbitron-Bold.ttf')
     );
 
     if (!game) {
@@ -28,25 +28,27 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         (
             <div
                 style={{
-                    width: "100%",
-                    height: "100%",
-                    display: "flex",
+                    width: '100%',
+                    height: '100%',
+                    display: 'flex',
                     flexDirection: 'row',
-                    background: "black",
-                    color: "white",
-                    alignItems: "center",
-                    justifyContent: "center",
+                    background: 'black',
+                    color: 'white',
+                    alignItems: 'center',
+                    justifyContent: 'center',
                     fontSize: 64,
-                    fontFamily: "Orbitron"
+                    fontFamily: 'Orbitron'
                 }}
             >
                 <div style={{
                     display: 'flex'
                 }}>
-                    <img src={graphic} style={{
-                        width: '400px',
-                        borderRadius: '30'
-                    }} loading="eager" />
+                    <img src={graphic}
+                        alt={game.title}
+                        style={{
+                            width: '400px',
+                            borderRadius: '30'
+                        }} loading="eager" />
                 </div>
                 <div style={{
                     display: 'flex',
@@ -79,9 +81,9 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             ...size,
             fonts: [
                 {
-                    name: "Orbitron",
+                    name: 'Orbitron',
                     data: font,
-                    style: "normal",
+                    style: 'normal',
                     weight: 700,
                 },
             ],
