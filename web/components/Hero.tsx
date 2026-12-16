@@ -16,6 +16,7 @@ export default function Hero({ mobileImage, desktopImage, alt }: HeroProps) {
         src: urlFor(mobileImage).auto('format').url(),
         width: mobileWidth,
         height: mobileHeight,
+        sizes: '100vw',
         alt,
     });
 
@@ -23,6 +24,7 @@ export default function Hero({ mobileImage, desktopImage, alt }: HeroProps) {
         src: urlFor(desktopImage).auto('format').url(),
         width: desktopWidth,
         height: desktopHeight,
+        sizes: '832px',
         alt,
     });
 
@@ -31,9 +33,14 @@ export default function Hero({ mobileImage, desktopImage, alt }: HeroProps) {
             <source
                 media="(min-width: 768px)"
                 srcSet={desktop.props.srcSet}
-                sizes="100vw"
+                sizes={desktop.props.sizes}
             />
-            <img {...mobile.props} className="rounded-xl" alt={alt} />
+            <img {...mobile.props}
+                className="rounded-xl"
+                alt={alt}
+                loading="eager"
+                fetchPriority="high"
+            />
         </picture>
     );
 }
