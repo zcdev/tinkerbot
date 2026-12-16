@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { getImageProps } from 'next/image';
 import { urlFor } from '@/sanity/image';
 import { getImageDimensions, type SanityImageSource } from '@sanity/asset-utils';
 
@@ -9,34 +9,31 @@ type HeroProps = {
 };
 
 export default function Hero({ mobileImage, desktopImage, alt }: HeroProps) {
-
     const { width: mobileWidth, height: mobileHeight } = getImageDimensions(mobileImage);
-
     const { width: desktopWidth, height: desktopHeight } = getImageDimensions(desktopImage);
 
+    const mobile = getImageProps({
+        src: urlFor(mobileImage).auto('format').url(),
+        width: mobileWidth,
+        height: mobileHeight,
+        alt,
+    });
+
+    const desktop = getImageProps({
+        src: urlFor(desktopImage).auto('format').url(),
+        width: desktopWidth,
+        height: desktopHeight,
+        alt,
+    });
+
     return (
-        <>
-
-            <Image
-                src={urlFor(mobileImage).auto('format').url()}
-                width={mobileWidth}
-                height={mobileHeight}
+        <picture>
+            <source
+                media="(min-width: 768px)"
+                srcSet={desktop.props.srcSet}
                 sizes="100vw"
-                alt={alt}
-                className="hero w-full md:hidden rounded-xl"
-                loading="eager"
             />
-
-            <Image
-                src={urlFor(desktopImage).auto('format').url()}
-                width={desktopWidth}
-                height={desktopHeight}
-                sizes="(max-width: 767px) 100vw, 880px"
-                alt={alt}
-                className="hero w-full hidden md:block rounded-xl"
-                loading="eager"
-            />
-        </>
-
+            <img {...mobile.props} className="rounded-xl" alt={alt} />
+        </picture>
     );
 }
