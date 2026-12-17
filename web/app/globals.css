@@ -60,10 +60,6 @@ a:focus-visible, button:focus-visible {
   content: '🌟';
 }
 
-img.hero {
-  width: 100%;
-}
-
 @keyframes download {
   0% {
     opacity: 0;
